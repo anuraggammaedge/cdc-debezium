@@ -1,0 +1,41 @@
+docker exec -it postgres-cdc psql -U admin -d inventory
+
+inventory=# \dt
+         List of relations
+ Schema |   Name    | Type  | Owner 
+--------+-----------+-------+-------
+ public | customers | table | admin
+(1 row)
+
+inventory=# \du
+                             List of roles
+ Role name |                         Attributes                         
+-----------+------------------------------------------------------------
+ admin     | Superuser, Create role, Create DB, Replication, Bypass RLS
+ debezium  | Replication
+
+inventory=# \d
+                   List of relations
+ Schema |           Name            |   Type   | Owner 
+--------+---------------------------+----------+-------
+ public | customers                 | table    | admin
+ public | customers_customer_id_seq | sequence | admin
+(2 rows)
+
+inventory=# SHOW wal_level;
+ wal_level 
+-----------
+ logical
+(1 row)
+
+inventory=# SHOW max_replication_slots;
+ max_replication_slots 
+-----------------------
+ 10
+(1 row)
+
+inventory=# SHOW max_wal_senders;
+ max_wal_senders 
+-----------------
+ 10
+(1 row)

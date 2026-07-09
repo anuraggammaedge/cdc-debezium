@@ -1,0 +1,29 @@
+curl http://localhost:8083/connectors  
+
+curl -X POST \
+  http://localhost:8083/connectors \
+  -H "Content-Type: application/json" \
+  --data @connectors/postgres-cdc.json
+
+curl http://localhost:8083/connectors/postgres-cdc/status
+
+curl http://localhost:8083/connectors/postgres-cdc/config
+
+curl http://localhost:8083/connectors/postgres-cdc/topics
+
+postgres connecter: docker exec -it postgres-cdc psql -U admin -d inventory
+
+SELECT * FROM customers;
+
+##PUBLICATION:
+
+SELECT * FROM pg_publication;
+CREATE PUBLICATION dbz_publication
+FOR TABLE customers;
+SELECT * FROM pg_replication_slots;
+
+## Set Replica Identity to FULL:
+ALTER TABLE customers REPLICA IDENTITY FULL;
+SELECT relname, relreplident
+FROM pg_class
+WHERE relname='customers';
